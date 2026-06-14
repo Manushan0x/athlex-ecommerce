@@ -1,0 +1,19 @@
+# Environment / secrets
+.env
+*.env
+config.local.php
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Dependencies (if added later)
+node_modules/
+vendor/
