@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ==================== HEADER ==================== */
+.article-header {
+    background: #ff6b00;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.article-header h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.back-btn {
+    background: rgba(255,255,255,0.25);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    background: white;
+    color: #ff6b00;
+}
+
+/* ==================== HERO ==================== */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)),
+                url("https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/69ef/live/54e76a00-0de5-11f1-a8a6-557e1114bd3a.jpg.webp");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 160px 20px 80px;
+    text-align: center;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.hero-content h2 {
+    font-size: 42px;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+.meta {
+    font-size: 18px;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.article-container {
+    display: flex;
+    width: 85%;
+    max-width: 1300px;
+    margin: 50px auto;
+    gap: 45px;
+    flex-wrap: wrap;
+}
+
+.main-article {
+    flex: 3;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    min-width: 300px;
+}
+
+.main-article h3 {
+    margin: 40px 0 15px 0;
+    color: #1f2937;
+    font-size: 24px;
+}
+
+.main-article p {
+    font-size: 16.2px;
+    margin-bottom: 20px;
+}
+
+/* ==================== SIDEBAR ==================== */
+.sidebar {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.author-box,
+.related-posts {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.author-box h4,
+.related-posts h4 {
+    color: #ff6b00;
+    margin-bottom: 15px;
+    font-size: 19px;
+    border-bottom: 2px solid #ffe0cc;
+    padding-bottom: 10px;
+}
+
+.related-posts ul {
+    list-style: none;
+}
+
+.related-posts li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+    font-size: 15.5px;
+}
+
+.related-posts li:last-child {
+    border-bottom: none;
+}
+
+/* ==================== LIKE BUTTON ==================== */
+#likeBtn {
+    margin-top: 30px;
+    padding: 14px 32px;
+    background: #ff6b00;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#likeBtn:hover {
+    background: #e55a00;
+}
+
+#likeCount {
+    margin-top: 18px;
+    font-size: 19px;
+    font-weight: bold;
+    color: #1f2937;
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #1f2937;
+    color: white;
+    margin-top: 60px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .hero {
+        padding: 120px 20px 70px;
+    }
+    .hero-content h2 {
+        font-size: 32px;
+    }
+    .article-container {
+        width: 92%;
+        gap: 25px;
+    }
+    .main-article {
+        padding: 25px;
+    }
+}

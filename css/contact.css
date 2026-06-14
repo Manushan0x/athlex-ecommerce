@@ -1,0 +1,116 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f2f2;
+}
+
+/* HEADER */
+header {
+    background: #da540b;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #000000;
+}
+
+header nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #333;
+}
+
+/* MAIN */
+.container {
+    display: flex;
+    width: 90%;
+    margin: 40px auto;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* LEFT SIDE */
+.left {
+    width: 40%;
+    background: linear-gradient(135deg, #4b3b73, #2e7d32);
+    color: white;
+    padding: 40px;
+}
+
+.left h1 {
+    margin-bottom: 20px;
+}
+
+.left p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.sports-icons {
+    font-size: 30px;
+    margin: 20px 0;
+}
+
+.info p {
+    margin: 10px 0;
+}
+
+/* RIGHT SIDE */
+.right {
+    width: 60%;
+    background: #fff;
+    padding: 40px;
+}
+
+.right h3 {
+    margin-bottom: 10px;
+}
+
+.right p {
+    margin-bottom: 20px;
+    color: gray;
+}
+
+/* FORM */
+.row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+textarea {
+    height: 120px;
+    margin-top: 10px;
+}
+
+/* BUTTON */
+button {
+    margin-top: 15px;
+    padding: 12px;
+    width: 100%;
+    background: #2e7d32;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1b5e20;
+}
+

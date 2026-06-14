@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products — Athlex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 40px; }
+    .shop-layout { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 32px 0 60px; }
+    /* Sidebar */
+    .sidebar-filters { position: sticky; top: 100px; align-self: flex-start; }
+    .filter-card { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow); }
+    .filter-section { margin-bottom: 24px; }
+    .filter-section:last-child { margin-bottom: 0; }
+    .filter-section-title { font-family: var(--font-display); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .filter-option { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; cursor: pointer; }
+    .filter-option input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
+    .filter-option label { font-size: 14px; color: var(--text-muted); cursor: pointer; transition: color 0.2s; line-height: 1.3; }
+    .filter-option:hover label { color: var(--text); }
+    .price-range { display: flex; align-items: center; gap: 8px; }
+    .price-input { width: 76px; padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--text); font-size: 13px; outline: none; transition: border-color 0.2s; }
+    .price-input:focus { border-color: var(--accent); }
+    /* Brands banner */
+    .brands-banner { background: var(--bg2); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 20px 28px; margin-bottom: 24px; display: flex; align-items: center; gap: 0; overflow-x: auto; scrollbar-width: none; box-shadow: var(--shadow); }
+    .brands-banner::-webkit-scrollbar { display: none; }
+    .brand-pill {
+      display: flex; align-items: center; justify-content: center;
+      padding: 10px 22px; border-radius: 30px; cursor: pointer;
+      font-family: var(--font-display); font-weight: 800; font-size: 14px;
+      letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+      color: var(--text-muted); border: 2px solid transparent;
+      transition: all 0.18s; flex-shrink: 0; background: none;
+    }
+    .brand-pill:hover { color: var(--text); background: var(--bg3); }
+    .brand-pill.active { color: var(--accent); border-color: var(--accent); background: var(--accent-light); }
+    .brand-pill .brand-logo { font-size: 18px; margin-right: 7px; }
+    /* Main */
+    .shop-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+    .result-count { font-size: 14px; color: var(--text-muted); }
+    .result-count strong { color: var(--text); }
+    .sort-select { padding: 8px 14px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; cursor: pointer; outline: none; transition: border-color 0.2s; }
+    .sort-select:focus { border-color: var(--accent); }
+    /* Product card brand tag */
+    .product-brand-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .size-chips { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px; }
+    .size-chip { padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border); font-size: 11px; font-weight: 700; color: var(--text-muted); font-family: var(--font-display); }
+    .no-results { text-align: center; padding: 60px 20px; color: var(--text-muted); grid-column: 1/-1; }
+    .no-results .no-icon { font-size: 56px; opacity: 0.2; margin-bottom: 16px; }
+    @media (max-width: 900px) { .shop-layout { grid-template-columns: 1fr; } .sidebar-filters { position: static; } }
+  </style>
+</head>
+<body>
+<div id="navWrapper"></div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Products</span></div>
+    <h1 class="page-title" id="pageTitle">All Products</h1>
+    <p class="page-subtitle" id="pageSubtitle">Discover our full range of premium sports equipment</p>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Brands Banner -->
+  <div class="brands-banner" id="brandsBanner" style="margin-top:24px;"></div>
+
+  <div class="shop-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar-filters">
+      <div class="filter-card">
+        <div class="filter-section">
+          <div class="filter-section-title">Category</div>
+          <div class="filter-option"><input type="checkbox" id="fc-all" checked onchange="filterAll(this)"><label for="fc-all">All Categories</label></div>
+          <div class="filter-option"><input type="checkbox" id="fc-Football" onchange="applyFilters()"><label for="fc-Football">⚽ Football</label></div>
+          <div class="filter-option"><input type="checkbox" id="fc-Cricket" onchange="applyFilters()"><label for="fc-Cricket">🏏 Cricket</label></div>
+          <div class="filter-option"><input type="checkbox" id="fc-Running" onchange="applyFilters()"><label for="fc-Running">👟 Running</label></div>
+          <div class="filter-option"><input type="checkbox" id="fc-Lifestyle" onchange="applyFilters()"><label for="fc-Lifestyle">🌟 Lifestyle</label></div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">Size</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;" id="sizeFilters"></div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">Price Range</div>
+          <div class="price-range">
+            <input class="price-input" type="number" id="priceMin" placeholder="Min" oninput="applyFilters()"/>
+            <span style="color:var(--text-muted);">—</span>
+            <input class="price-input" type="number" id="priceMax" placeholder="Max" oninput="applyFilters()"/>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">Availability</div>
+          <div class="filter-option"><input type="checkbox" id="fa-instock" onchange="applyFilters()"><label for="fa-instock">In Stock Only</label></div>
+          <div class="filter-option"><input type="checkbox" id="fa-sale" onchange="applyFilters()"><label for="fa-sale">On Sale</label></div>
+        </div>
+
+        <button class="btn btn-ghost btn-full btn-sm" onclick="clearFilters()">✕ Clear Filters</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div>
+      <div class="shop-topbar">
+        <div class="result-count">Showing <strong id="resultCount">0</strong> products</div>
+        <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+          <option value="default">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A–Z</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+      <div class="products-grid-4" id="productsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid" style="max-width:1300px;margin:0 auto;">
+    <div class="footer-brand"><div class="logo">Ath<em>lex</em></div><p>Premium sports equipment for serious athletes.</p></div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="products.html">All Products</a></li><li><a href="products.html?cat=Football">Football</a></li><li><a href="products.html?cat=Cricket">Cricket</a></li></ul></div>
+    <div class="footer-col"><h4>Account</h4><ul><li><a href="login.php">Login</a></li><li><a href="orders.php">My Orders</a></li><li><a href="profile.php">Profile</a></li></ul></div>
+    <div class="footer-col"><h4>Info</h4><ul><li><a href="#">About Us</a></li><li><a href="admin.php">Admin Panel</a></li></ul></div>
+  </div>
+  <div class="footer-bottom" style="max-width:1300px;margin:0 auto;"><p>© 2026 Athlex Holdings Limited.</p></div>
+</footer>
+
+<script src="cloudinary.js"></script>
+  <script src="app.js"></script>
+<script src="navbar.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof injectNav !== 'undefined') injectNav('products');
+  });
+
+  let activeBrand = '';
+  let activeSizes = [];
+  let searchQuery  = '';  
+
+  const brandIcons = { 'Nike':'🔵','Adidas':'⚫','Puma':'🐆','Under Armour':'🔴','New Balance':'🟢','Sareen Sports':'🏏','Reebok':'🟡','Asics':'🔷','VertiMax':'⚡','WILSON':'🎾' };
+
+  function buildBrandsBanner() {
+    const products = Store.getProducts();
+    const brands = [...new Set(products.map(p => p.brand).filter(Boolean))];
+    const container = document.getElementById('brandsBanner');
+    container.innerHTML = `<button class="brand-pill ${activeBrand===''?'active':''}" onclick="setBrand('')" style="margin-right:6px;">All Brands</button>` +
+      brands.map(b => `<button class="brand-pill ${activeBrand===b?'active':''}" onclick="setBrand('${b}')"><span class="brand-logo">${brandIcons[b]||'🏷️'}</span>${b}</button>`).join('');
+  }
+
+  function buildSizeFilters() {
+    const container = document.getElementById('sizeFilters');
+    const allSizes = ['XS','S','M','L','XL','XXL'];
+    container.innerHTML = allSizes.map(s => `
+      <button onclick="toggleSizeFilter('${s}', this)"
+        style="min-width:40px;height:34px;border-radius:7px;border:1.5px solid var(--border);
+               background:${activeSizes.includes(s)?'var(--accent)':'var(--card)'};
+               color:${activeSizes.includes(s)?'#fff':'var(--text-muted)'};
+               font-family:var(--font-display);font-weight:700;font-size:13px;cursor:pointer;
+               padding:0 10px;transition:all 0.15s;">${s}</button>`).join('');
+  }
+
+  function toggleSizeFilter(size, btn) {
+    const idx = activeSizes.indexOf(size);
+    if (idx > -1) activeSizes.splice(idx, 1); else activeSizes.push(size);
+    buildSizeFilters();
+    applyFilters();
+  }
+
+  function setBrand(brand) {
+    activeBrand = brand;
+    buildBrandsBanner();
+    applyFilters();
+  }
+
+  function renderProducts(products) {
+    const grid = document.getElementById('productsGrid');
+    document.getElementById('resultCount').textContent = products.length;
+    if (!products.length) {
+      grid.innerHTML = `<div class="no-results"><div class="no-icon">🔍</div><p>No products found. Try adjusting your filters.</p><button class="btn btn-ghost btn-sm" style="margin-top:14px;" onclick="clearFilters()">Clear Filters</button></div>`;
+      return;
+    }
+    grid.innerHTML = products.map(p => {
+      const isLiked = Store.isWishlisted(p.id);
+      const outOfStock = p.stock < 1;
+      const sizes = (p.sizes || []).filter(s => s !== '');
+      return `
+        <div class="product-card fade-up">
+          <a href="product.php?id=${p.id}" style="display:block;">
+            <div class="product-img-wrap">
+              <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/400x400/eef0f4/9ca3af?text=No+Image'"/>
+              ${p.badge ? `<span class="product-badge ${p.badge==='Sale'?'sale':''}">${p.badge}</span>` : ''}
+              ${outOfStock ? `<span class="product-badge out" style="left:auto;right:10px;">Out of Stock</span>` : ''}
+            </div>
+          </a>
+          <button class="product-wishlist-btn ${isLiked?'liked':''}" onclick="event.stopPropagation();toggleWishlist(${p.id},this)" title="Wishlist">
+            <svg width="14" height="14" fill="${isLiked?'var(--red)':'none'}" viewBox="0 0 24 24" stroke="${isLiked?'var(--red)':'currentColor'}" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <div class="product-info">
+            <div class="product-brand-tag">${brandIcons[p.brand]||'🏷️'} ${p.brand||''}</div>
+            <div class="product-cat">${p.category}</div>
+            <a href="product.php?id=${p.id}"><div class="product-name">${p.name}</div></a>
+            ${sizes.length ? `<div class="size-chips">${sizes.map(s=>`<span class="size-chip">${s}</span>`).join('')}</div>` : ''}
+            <div style="margin-bottom:8px;">${renderStars(p.rating)} <span style="font-size:11px;color:var(--text-muted);margin-left:3px;">(${p.reviews})</span></div>
+            <div class="product-footer">
+              <div><span class="product-price">${fmt(p.price)}</span>${p.oldPrice?`<span class="product-price-old">${fmt(p.oldPrice)}</span>`:''}</div>
+              <button class="add-to-cart-btn" onclick="addToCart(${p.id})" ${outOfStock?'disabled':''}>
+                <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                ${outOfStock?'Sold Out':'Add'}
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function getActiveCategories() {
+    const cats = [];
+    ['Football','Cricket','Running','Lifestyle'].forEach(c => { if(document.getElementById('fc-'+c)?.checked) cats.push(c); });
+    return cats;
+  }
+
+  function applyFilters() {
+    let products = Store.getProducts();
+    // Category
+    const cats = getActiveCategories();
+    if (cats.length) products = products.filter(p => cats.includes(p.category));
+    // Brand
+    if (activeBrand) products = products.filter(p => p.brand === activeBrand);
+    // Sizes
+    if (activeSizes.length) products = products.filter(p => p.sizes && activeSizes.some(s => p.sizes.includes(s)));
+    // Price
+    const minP = +document.getElementById('priceMin').value || 0;
+    const maxP = +document.getElementById('priceMax').value || Infinity;
+    products = products.filter(p => p.price >= minP && p.price <= maxP);
+    // Stock / Sale
+    if (document.getElementById('fa-instock')?.checked) products = products.filter(p => p.stock > 0);
+    if (document.getElementById('fa-sale')?.checked) products = products.filter(p => p.oldPrice);
+    // Search
+    if (searchQuery) products = products.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || (p.brand||'').toLowerCase().includes(searchQuery.toLowerCase()) || p.category.toLowerCase().includes(searchQuery.toLowerCase()));
+    // Sort
+    const sort = document.getElementById('sortSelect').value;
+    if (sort==='price-asc') products.sort((a,b)=>a.price-b.price);
+    else if (sort==='price-desc') products.sort((a,b)=>b.price-a.price);
+    else if (sort==='name-asc') products.sort((a,b)=>a.name.localeCompare(b.name));
+    else if (sort==='rating') products.sort((a,b)=>b.rating-a.rating);
+    renderProducts(products);
+  }
+
+  function filterAll(cb) {
+    if (cb.checked) { ['Football','Cricket','Running','Lifestyle'].forEach(c => { const el=document.getElementById('fc-'+c); if(el) el.checked=false; }); }
+    applyFilters();
+  }
+
+  function clearFilters() {
+    document.getElementById('fc-all').checked = true;
+    ['Football','Cricket','Running','Lifestyle'].forEach(c => { const el=document.getElementById('fc-'+c); if(el) el.checked=false; });
+    document.getElementById('fa-instock').checked = false;
+    document.getElementById('fa-sale').checked = false;
+    document.getElementById('priceMin').value = '';
+    document.getElementById('priceMax').value = '';
+    activeBrand = ''; activeSizes = [];
+    buildBrandsBanner(); buildSizeFilters();
+    applyFilters();
+  }
+
+  // Wait for app.js to finish loading products from API before rendering
+  document.addEventListener('athlexReady', () => {
+    const params = new URLSearchParams(location.search);
+    const cat = params.get('cat');
+    const sale = params.get('sale');
+    const brand = params.get('brand');
+    searchQuery = params.get('q') || '';
+    if (cat) { document.getElementById('fc-all').checked=false; const el=document.getElementById('fc-'+cat); if(el) el.checked=true; document.getElementById('pageTitle').textContent=cat; document.getElementById('pageSubtitle').textContent=`Premium ${cat} equipment`; }
+    if (sale) { document.getElementById('fa-sale').checked=true; document.getElementById('pageTitle').textContent='Deals & Sale'; document.getElementById('pageSubtitle').textContent='Best discounts on premium sports gear'; }
+    if (brand) { activeBrand=brand; document.getElementById('pageTitle').textContent=brand; }
+    if (searchQuery) { document.getElementById('pageTitle').textContent=`"${searchQuery}"`; document.getElementById('pageSubtitle').textContent='Search results'; }
+    buildBrandsBanner();
+    buildSizeFilters();
+    applyFilters();
+  });
+</script>
+</body>
+</html>

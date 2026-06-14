@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <title>Blog Page</title>
+     <link rel="stylesheet" href="css/blog.css">
+</head>
+
+
+<body>
+
+   <header>
+
+    
+    <div class="nav_bar">
+        
+    
+        <div class="nav-left">
+            <div class="logo">
+                
+                <span class="logo-text">ATHLEX</span>
+            </div>
+            <nav class="menu">
+                <a href="#" class="active">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="policies.html">About us</a>
+                <a href="contact.html">Contact us</a>
+            </nav>
+			   
+        </div>
+		
+       
+</div>   
+   </header>
+    <br>
+    <br>
+  <div class="container">
+      <h2>Latest Posts</h2>
+
+      <div class="main">
+
+        <div class="content">
+
+            <div class="card">
+                <h2>Featured Article: Best Running Shoes 2026</h2>
+                <img src="rsc/running.jpg" alt="Running Shoes" >
+                <p>Discover the best running shoes for comfort, speed, and durability.</p>
+                <a href="article.html">Read More</a>
+
+            </div>
+
+            <h3>Recent Posts</h3>
+
+            <div class="grid">
+
+                 <div class="card post">
+                    <img src="rsc/football-removebg-preview.png" alt="Football>">
+                    <h4>Top 5 Footballs in 2026</h4>
+                    <p>Check out the best footballs for training and matches.</p>
+                    <a href="article.html">Read More</a>
+                 </div>
+
+                 <div class="card post">
+                    <img src="rsc/cricket-removebg-preview.png" alt="Crcket">
+                    <h4>top 5 Cricket Bats in 2026</h4>
+                    <p>Check out the best cricket bats for training and matches.</p>
+                    <a href="article.html">Read More</a>
+                 </div>
+
+                 <div class="card post">
+                    <img src="rsc/basketball-removebg-preview.png" alt="Basketball">
+                    <h4>Choose the right Basketball</h4>
+                    <p>Indoor or outdoor? Learn how to pick the best one.</p>
+                    <a href="article.html">Read More</a>
+                 </div>
+
+
+            </div>
+        </div>
+
+        <div class="sidebar">
+
+            <h3>Categories</h3>
+            <ul>
+                <li>Football</li>
+                <li>Running</li>
+                <li>Cricket</li>
+                <li>Basketball</li>
+            </ul>
+            
+            <h3>Search</h3>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="search posts...">
+                <button onclick="searchPosts()">Search</button>
+            </div>
+
+            <h3>Popular Posts</h3>
+            <ul>
+                <li>Best Sports Watches</li>
+                <li>Top Protein Powders</li>
+            </ul>
+
+
+        </div>
+      </div>
+
+
+  </div>   
+
+<script src="js/blog.js"></script>
+
+
+<script src="app.js"></script>
+<script src="navbar.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof injectNav !== 'undefined') injectNav('');
+  });
+</script>
+
+</body>
+
+
+</html>

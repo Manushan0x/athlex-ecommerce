@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="css/contact.css">
+</head>
+
+<body>
+
+<header class="header">
+    <h2>SPORTS HUB</h2>
+    <nav>
+        <a href="#">Home</a>
+        <a href="products.html">Sports</a>
+        <a href="policies.html">About us</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+        <h1>Contact Us</h1>
+        <p>
+            Whether it's football, basketball, cricket, or tennis —  
+            we're here to connect all sports fans!
+        </p>
+
+        <div class="sports-icons">
+            ⚽ 🏀 🏏 🎾 🏐 🏉
+        </div>
+
+        <div class="info">
+            <p>📧 support@sportshub.com</p>
+            <p>📞 +94 71 123 4567</p>
+            <p>📍 National Sports Center</p>
+        </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="right">
+        <h3>Get in touch</h3>
+        <p>Tell us about your favorite sport or inquiry</p>
+
+        <form id="contactForm">
+
+            <div class="row">
+                <input type="text"  id="name"           name="name"           placeholder="Full Name">
+                <input type="text"  id="favorite_sport" name="favorite_sport" placeholder="Favorite Sport">
+            </div>
+
+            <div class="row">
+                <input type="email" id="email"          name="email"          placeholder="Email">
+                <input type="text"  id="phone"          name="phone"          placeholder="Phone Number">
+            </div>
+
+            <input type="text"      id="subject"        name="subject"        placeholder="Subject">
+
+            <textarea              id="message"         name="message"        placeholder="Your Message..."></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+    </div>
+
+</div>
+
+<script src="js/contact.js"></script>
+<script src="app.js"></script>
+<script src="navbar.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof injectNav !== 'undefined') injectNav('');
+  });
+</script>
+
+</body>
+</html>

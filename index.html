@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--=============== REMIXICON ===============-->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+    <!--=============== SWIPER CSS ===============-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+    <!--=============== NICE SELECT CSS ===============-->
+    <!--=============== CSS ===============-->
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>Sports Store</title>
+  <style>
+    /* Search Bar */
+    .navbar-form { display: flex; align-items: center; }
+    .srch-bar {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 50px;
+      height: 50px;
+      width: 540px;
+      overflow: hidden;
+      transition: border-color .2s, box-shadow .2s;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+    }
+    .srch-bar:focus-within {
+      border-color: #e07b39;
+      box-shadow: 0 4px 20px rgba(224,123,57,.18);
+    }
+    .srch-cat-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 10px 0 16px;
+      flex-shrink: 0;
+    }
+    .srch-cat {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      padding: 0;
+      white-space: nowrap;
+    }
+    .srch-divider {
+      width: 1px;
+      height: 22px;
+      background: #e5e7eb;
+      flex-shrink: 0;
+    }
+    .srch-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: #111827;
+      padding: 0 14px;
+      min-width: 0;
+      font-family: inherit;
+    }
+    .srch-input::placeholder { color: #9ca3af; }
+    .srch-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 100%;
+      padding: 0 22px;
+      background: #e07b39;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      transition: background .2s;
+      flex-shrink: 0;
+      font-family: inherit;
+      border-radius: 0 50px 50px 0;
+    }
+    .srch-btn:hover { background: #c9692a; }
+    /* Category custom dropdown */
+    .srch-cat-wrap { position: relative; }
+    .srch-custom-select {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      white-space: nowrap;
+      user-select: none;
+      padding: 0;
+    }
+    .srch-chevron {
+      color: #9ca3af;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .srch-cat-drop.open ~ * .srch-chevron,
+    .srch-custom-select.open .srch-chevron { transform: rotate(180deg); }
+    .srch-cat-drop {
+      display: none;
+      position: absolute;
+      top: calc(100% + 14px);
+      left: -16px;
+      background: #fff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 6px;
+      min-width: 160px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.10);
+      z-index: 999;
+      list-style: none;
+      margin: 0;
+    }
+    .srch-cat-drop.open { display: block; }
+    .srch-cat-drop li {
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .srch-cat-drop li:hover {
+      background: hsl(21.4, 90%, 45%);
+      color: #fff;
+    }
+    .srch-cat-drop li.active {
+      background: hsl(21.4, 90%, 45%);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .srch-bar { width: 100%; border-radius: 12px; height: 44px; }
+      .srch-btn { border-radius: 0 12px 12px 0; padding: 0 14px; }
+      .srch-btn span { display: none; }
+      .srch-cat { max-width: 80px; font-size: 12px; }
+    }
+  </style>
+</head>
+  <body>
+
+    <!--=============== HEADER ===============-->
+    <header>
+
+      <!--=============== TopBar ===============-->
+      <div class="nav_bar">
+        <!-- Left Section -->
+        <div class="nav-left">
+          <div class="logo">
+            <span class="logo-text">ATHLEX</span>
+          </div>
+          <nav class="menu">
+            <a href="index.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="policies.html">About us</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact us</a>
+          </nav>
+        </div>
+        <!-- Right Section -->
+        <div class="nav-right">
+          <a href="login.php" class="login-btn">Login</a>
+        </div>
+      </div>
+
+      <!-- Search Bar Section -->
+      <div class="bottom-bar container">
+        <a href="index.html">
+          <img src="./rsc/logo.png" width="200px" height="133px" alt="" class="navbar-logo" />
+        </a>
+        <form action="products.html" method="get" class="navbar-form">
+          <div class="srch-bar">
+            <div class="srch-cat-wrap">
+              <!-- hidden input carries the value for form submission -->
+              <input type="hidden" name="cat" id="srchCatVal" value="">
+              <div class="srch-custom-select" id="srchCatBtn" onclick="toggleCatDrop(event)" tabindex="0">
+                <span id="srchCatLabel">All Categories</span>
+                <svg class="srch-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <ul class="srch-cat-drop" id="srchCatDrop">
+                <li onclick="setCat('','All Categories')">All Categories</li>
+                <li onclick="setCat('Football','Football')">Football</li>
+                <li onclick="setCat('Cricket','Cricket')">Cricket</li>
+                <li onclick="setCat('Running','Running')">Running</li>
+                <li onclick="setCat('Lifestyle','Lifestyle')">Lifestyle</li>
+              </ul>
+            </div>
+            <div class="srch-divider"></div>
+            <input type="text" name="q" placeholder="Search products, brands…" class="srch-input" autocomplete="off"/>
+            <button type="submit" class="srch-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <span>Search</span>
+            </button>
+          </div>
+        </form>
+        <div class="navbar-btns">
+          <a href="profile.php" class="navbar-btn"><i class="ri-user-line"></i></a>
+          <a href="wishlist.php" class="navbar-btn"><i class="ri-heart-fill"></i></a>
+          <a href="products.html" class="navbar-btn"><i class="ri-shopping-bag-line"></i></a>
+        </div>
+      </div>
+
+      <!--=============== TopBar2 ===============-->
+      <div class="topbar">
+        <div class="topbar-container container">
+          <ul class="topbar-list">
+            <li class="topbar-item">
+              <a href="policies.html" class="topbar-link">Careers</a>
+            </li>
+            <li class="topbar-item">
+              <a href="policies.html" class="topbar-link">Promotion Terms</a>
+            </li>
+            <li class="topbar-item">
+              <a href="contact.html" class="topbar-link">Contact Us</a>
+            </li>
+          </ul>
+
+          <div class="topbar-socials">
+            <a href="https://www.facebook.com" class="topbar-socials-link">
+              <i class="ri-facebook-circle-fill"></i>
+            </a>
+            <a href="https://twitter.com" class="topbar-socials-link">
+              <i class="ri-twitter-line"></i>
+            </a>
+            <a href="https://www.instagram.com" class="topbar-socials-link">
+              <i class="ri-instagram-line"></i>
+            </a>
+            <a href="https://www.youtube.com" class="topbar-socials-link">
+              <i class="ri-youtube-line"></i>
+            </a>
+          </div>
+
+          <div class="topbar-shipping">
+            <img src="./rsc/truck.svg" alt="" class="topbar-icon" />
+            <p class="topbar-text">FREE SHIPPING FOR ALL ORDERS OF $150</p>
+          </div>
+        </div>
+      </div>
+
+      <!--=============== Navbar ===============-->
+      <nav class="navbar container">
+        <ul class="navbar-list">
+          <li class="navbar-item"><a href="./products.html?cat=Football" class="navbar-link">Football</a></li>
+          <li class="navbar-item"><a href="./products.html?cat=Cricket" class="navbar-link">Cricket</a></li>
+          <li class="navbar-item"><a href="./products.html?cat=Running" class="navbar-link">Running</a></li>
+          <li class="navbar-item"><a href="./products.html?cat=Lifestyle" class="navbar-link">Life Style</a></li>
+          <li class="navbar-item"><a href="./products.html" class="navbar-link">Brands</a></li>
+          <li class="navbar-item">
+            <a href="./products.html?sale=1" class="navbar-link">Deals<i class="ri-fire-line"></i></a>
+          </li>
+        </ul>
+        <div class="navbar-contact">
+          <img src="rsc/call.svg" alt="" class="navbar-icon" />
+          <a href="https://wa.me/+94578667980" class="navbar-call-link">+94-578-667-980</a>
+        </div>
+      </nav>
+
+    </header>
+
+    <!--=============== MAIN ===============-->
+    <main class="main">
+
+      <!--=============== HOME ===============-->
+      <section class="home">
+        <div class="swiper home-swiper">
+          <div class="swiper-wrapper">
+            <!-- Slide 1 -->
+            <div class="swiper-slide" style="background: url(./rsc/Home-cric-card.jpg);">
+              <div class="container">
+                <div class="home-tag">
+                  <img src="./rsc/bolt.svg" alt="" class="home-img" />Top Trending
+                </div>
+                <h1 class="home-title" style="color: var(--white-color)">Pro Sports Gear & Equipment</h1>
+                <p class="home-description" style="color: var(--gray-color)">
+                  Dominate every match with our premium collection of footballs,
+                  cricket bats, and professional sports equipment built for champions.
+                </p>
+                <a href="products.html" class="btn">Shop Now</a>
+              </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="swiper-slide" style="background: url(./rsc/Home-soccer-card.jpg);">
+              <div class="container">
+                <div class="home-tag">
+                  <img src="./rsc/bolt.svg" alt="" class="home-img" />Top Trending
+                </div>
+                <h1 class="home-title" style="color: var(--white-color)">Pro Sports Gear & Equipment</h1>
+                <p class="home-description" style="color: var(--gray-color)">
+                  Dominate every match with our premium collection of footballs,
+                  cricket bats, and professional sports equipment built for champions.
+                </p>
+                <a href="products.html" class="btn">Shop Now</a>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </section>
+
+      <!--=============== PRODUCTS ===============-->
+      <section class="home-products container section">
+        <h2 class="section-title title-center" data-title="Check out products of the day">
+          Dominate the Field
+        </h2>
+
+        <div class="swiper product-swiper">
+          <div class="swiper-wrapper">
+
+            <article class="swiper-slide product-card">
+              <div class="product-header">
+                <img src="./rsc/Home_c_bat.jpg" onerror="this.onerror=null;this.src='public/Home_c_bat.jpg'" alt="" class="product-img" />
+                <div class="product-content">
+                  <div class="product-top">
+                    <ul class="product-stars">
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li class="product-rating">4.9</li>
+                    </ul>
+                    <div class="product-colors">
+                      <div><input type="radio" name="color-1" class="product-color-input" /><span class="product-color" style="--background-color: hsl(0, 60%, 64%)"></span></div>
+                      <div><input type="radio" name="color-1" class="product-color-input" /><span class="product-color" style="--background-color: hsl(0, 0%, 100%)"></span></div>
+                      <div><input type="radio" name="color-1" class="product-color-input" /><span class="product-color" style="--background-color: hsl(159, 46%, 56%)"></span></div>
+                      <div><input type="radio" name="color-1" class="product-color-input" /><span class="product-color" style="--background-color: hsl(223, 60%, 66%)"></span></div>
+                      <div><input type="radio" name="color-1" class="product-color-input" /><span class="product-color" style="--background-color: hsl(0, 60%, 68%)"></span></div>
+                      <div><input type="radio" name="color-1" class="product-color-input" /><span class="product-color" style="--background-color: hsl(112, 81%, 67%)"></span></div>
+                    </div>
+                  </div>
+                  <div class="product-size">
+                    <div><input type="radio" name="size-1" class="product-size-input" id="card1-x-small" checked /><label for="card1-x-small" class="product-size-label">xs</label></div>
+                    <div><input type="radio" name="size-1" class="product-size-input" id="card1-small" /><label for="card1-small" class="product-size-label">s</label></div>
+                    <div><input type="radio" name="size-1" class="product-size-input" id="card1-medium" /><label for="card1-medium" class="product-size-label">m</label></div>
+                    <div><input type="radio" name="size-1" class="product-size-input" id="card1-large" /><label for="card1-large" class="product-size-label">l</label></div>
+                    <div><input type="radio" name="size-1" class="product-size-input" id="card1-x-large" /><label for="card1-x-large" class="product-size-label">xl</label></div>
+                  </div>
+                  <button onclick="safeAddToCart(13)" class="btn product-btn">Add to Cart</button>
+                </div>
+              </div>
+              <div class="product-bottom">
+                <div>
+                  <h3 class="product-title"><a href="product.php?id=13">SS Kashmir Willow Leather Ball Cricket Bat</a></h3>
+                  <span class="product-price">$59.00</span>
+                </div>
+                <button onclick="safeToggleWishlist(13, this)" class="product-wishlist"><i class="ri-heart-line"></i></button>
+              </div>
+              <div class="product-tag sale">Sale</div>
+            </article>
+
+            <article class="swiper-slide product-card">
+              <div class="product-header">
+                <img src="./rsc/Home_f_gloves.jpg" onerror="this.onerror=null;this.src='public/Home_f_gloves.jpg'" alt="" class="product-img" />
+                <div class="product-content">
+                  <div class="product-top">
+                    <ul class="product-stars">
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li class="product-rating">4.9</li>
+                    </ul>
+                    <div class="product-colors">
+                      <div><input type="radio" name="color-2" class="product-color-input" /><span class="product-color" style="--background-color: hsl(0, 60%, 64%)"></span></div>
+                      <div><input type="radio" name="color-2" class="product-color-input" /><span class="product-color" style="--background-color: hsl(0, 0%, 100%)"></span></div>
+                      <div><input type="radio" name="color-2" class="product-color-input" /><span class="product-color" style="--background-color: hsl(159, 46%, 56%)"></span></div>
+                      <div><input type="radio" name="color-2" class="product-color-input" /><span class="product-color" style="--background-color: hsl(223, 60%, 66%)"></span></div>
+                      <div><input type="radio" name="color-2" class="product-color-input" /><span class="product-color" style="--background-color: hsl(0, 60%, 68%)"></span></div>
+                      <div><input type="radio" name="color-2" class="product-color-input" /><span class="product-color" style="--background-color: hsl(112, 81%, 67%)"></span></div>
+                    </div>
+                  </div>
+                  <div class="product-size">
+                    <div><input type="radio" name="size-2" class="product-size-input" id="card2-x-small" checked /><label for="card2-x-small" class="product-size-label">xs</label></div>
+                    <div><input type="radio" name="size-2" class="product-size-input" id="card2-small" /><label for="card2-small" class="product-size-label">s</label></div>
+                    <div><input type="radio" name="size-2" class="product-size-input" id="card2-medium" /><label for="card2-medium" class="product-size-label">m</label></div>
+                    <div><input type="radio" name="size-2" class="product-size-input" id="card2-large" /><label for="card2-large" class="product-size-label">l</label></div>
+                    <div><input type="radio" name="size-2" class="product-size-input" id="card2-x-large" /><label for="card2-x-large" class="product-size-label">xl</label></div>
+                  </div>
+                  <button onclick="safeAddToCart(14)" class="btn product-btn">Add to Cart</button>
+                </div>
+              </div>
+              <div class="product-bottom">
+                <div>
+                  <h3 class="product-title"><a href="product.php?id=14">Grip Boost Football Gloves</a></h3>
+                  <span class="product-price">$99.00</span>
+                </div>
+                <button onclick="safeToggleWishlist(14, this)" class="product-wishlist"><i class="ri-heart-line"></i></button>
+              </div>
+              <div class="product-tag new">New</div>
+            </article>
+
+            <article class="swiper-slide product-card">
+              <div class="product-header">
+                <img src="./rsc/Home_Football.jpg" onerror="this.onerror=null;this.src='public/Home_Football.jpg'" alt="" class="product-img" />
+                <div class="product-content">
+                  <div class="product-top">
+                    <ul class="product-stars">
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li class="product-rating">4.9</li>
+                    </ul>
+                    <div class="product-colors">
+                      <div><input type="radio" name="color-3" class="product-color-input" /><span class="product-color" style="--background-color: hsl(0, 60%, 64%)"></span></div>
+                      <div><input type="radio" name="color-3" class="product-color-input" /><span class="product-color" style="--background-color: hsl(0, 0%, 100%)"></span></div>
+                      <div><input type="radio" name="color-3" class="product-color-input" /><span class="product-color" style="--background-color: hsl(159, 46%, 56%)"></span></div>
+                      <div><input type="radio" name="color-3" class="product-color-input" /><span class="product-color" style="--background-color: hsl(223, 60%, 66%)"></span></div>
+                      <div><input type="radio" name="color-3" class="product-color-input" /><span class="product-color" style="--background-color: hsl(0, 60%, 68%)"></span></div>
+                      <div><input type="radio" name="color-3" class="product-color-input" /><span class="product-color" style="--background-color: hsl(112, 81%, 67%)"></span></div>
+                    </div>
+                  </div>
+                  <div class="product-size">
+                    <div><input type="radio" name="size-3" class="product-size-input" id="card3-x-small" checked /><label for="card3-x-small" class="product-size-label">xs</label></div>
+                    <div><input type="radio" name="size-3" class="product-size-input" id="card3-small" /><label for="card3-small" class="product-size-label">s</label></div>
+                    <div><input type="radio" name="size-3" class="product-size-input" id="card3-medium" /><label for="card3-medium" class="product-size-label">m</label></div>
+                    <div><input type="radio" name="size-3" class="product-size-input" id="card3-large" /><label for="card3-large" class="product-size-label">l</label></div>
+                    <div><input type="radio" name="size-3" class="product-size-input" id="card3-x-large" /><label for="card3-x-large" class="product-size-label">xl</label></div>
+                  </div>
+                  <button onclick="safeAddToCart(15)" class="btn product-btn">Add to Cart</button>
+                </div>
+              </div>
+              <div class="product-bottom">
+                <div>
+                  <h3 class="product-title"><a href="product.php?id=15">FORZA Icon Soccer Ball</a></h3>
+                  <span class="product-price">$400.00</span>
+                </div>
+                <button onclick="safeToggleWishlist(15, this)" class="product-wishlist"><i class="ri-heart-line"></i></button>
+              </div>
+            </article>
+
+            <article class="swiper-slide product-card">
+              <div class="product-header">
+                <img src="./rsc/Home_r_shoe.jpg" onerror="this.onerror=null;this.src='public/Home_r_shoe.jpg'" alt="" class="product-img" />
+                <div class="product-content">
+                  <div class="product-top">
+                    <ul class="product-stars">
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li><i class="ri-star-fill"></i></li>
+                      <li class="product-rating">4.9</li>
+                    </ul>
+                    <div class="product-colors">
+                      <div><input type="radio" name="color-4" class="product-color-input" /><span class="product-color" style="--background-color: hsl(0, 60%, 64%)"></span></div>
+                      <div><input type="radio" name="color-4" class="product-color-input" /><span class="product-color" style="--background-color: hsl(0, 0%, 100%)"></span></div>
+                      <div><input type="radio" name="color-4" class="product-color-input" /><span class="product-color" style="--background-color: hsl(159, 46%, 56%)"></span></div>
+                      <div><input type="radio" name="color-4" class="product-color-input" /><span class="product-color" style="--background-color: hsl(223, 60%, 66%)"></span></div>
+                      <div><input type="radio" name="color-4" class="product-color-input" /><span class="product-color" style="--background-color: hsl(0, 60%, 68%)"></span></div>
+                      <div><input type="radio" name="color-4" class="product-color-input" /><span class="product-color" style="--background-color: hsl(112, 81%, 67%)"></span></div>
+                    </div>
+                  </div>
+                  <div class="product-size">
+                    <div><input type="radio" name="size-4" class="product-size-input" id="card4-x-small" checked /><label for="card4-x-small" class="product-size-label">xs</label></div>
+                    <div><input type="radio" name="size-4" class="product-size-input" id="card4-small" /><label for="card4-small" class="product-size-label">s</label></div>
+                    <div><input type="radio" name="size-4" class="product-size-input" id="card4-medium" /><label for="card4-medium" class="product-size-label">m</label></div>
+                    <div><input type="radio" name="size-4" class="product-size-input" id="card4-large" /><label for="card4-large" class="product-size-label">l</label></div>
+                    <div><input type="radio" name="size-4" class="product-size-input" id="card4-x-large" /><label for="card4-x-large" class="product-size-label">xl</label></div>
+                  </div>
+                  <button onclick="safeAddToCart(16)" class="btn product-btn">Add to Cart</button>
+                </div>
+              </div>
+              <div class="product-bottom">
+                <div>
+                  <h3 class="product-title"><a href="product.php?id=16">ASICS Women's Gel-Cumulus 27 Running Shoes</a></h3>
+                  <span class="product-price">$109.00</span>
+                </div>
+                <button onclick="safeToggleWishlist(16, this)" class="product-wishlist"><i class="ri-heart-line"></i></button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!--=============== CATEGORIES ===============-->
+      <section class="categories container">
+        <div class="categories-header">
+          <h2 class="section-title" data-title="Explore our diverse range of categories">
+            Browse by Categories
+          </h2>
+          <a href="products.html" class="btn categories-view">View all Categories</a>
+        </div>
+
+        <div class="categories-container grid">
+          <div class="categories-item">
+            <img src="rsc/categories-img-1.jpg" alt="" class="categories-img" />
+            <div class="categories-data">
+              <h3 class="categories-title">All products</h3>
+              <p class="categories-description"><b>Discover endless possibilities with our All Products</b></p>
+              <div class="categories-list grid mt-auto">
+                <a href="products.html?sale=1" class="categories-link">New Arrivals <i class="ri-arrow-right-line"></i></a>
+                <a href="products.html?sale=1" class="categories-link">Trending Items <i class="ri-arrow-right-line"></i></a>
+                <a href="products.html" class="categories-link">Brand Collection <i class="ri-arrow-right-line"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="categories-items grid">
+            <div class="categories-item">
+              <img src="rsc/categories-img-2.jpg" alt="" class="categories-img" />
+              <div class="categories-data">
+                <h3 class="categories-title">Running shoes</h3>
+                <p class="categories-description">Discover endless possibilities with our All Products</p>
+                <a href="products.html?cat=Running" class="categories-icon mt-auto">
+                  <i class="ri-arrow-right-line"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="categories-item">
+              <img src="rsc/categories-img-3.jpg" alt="" class="categories-img" />
+              <div class="categories-data">
+                <a href="products.html?cat=Cricket" class="categories-btn mt-auto">Cricket bats</a>
+              </div>
+            </div>
+
+            <div class="categories-item">
+              <img src="rsc/categories-img-4.jpg" alt="" class="categories-img" />
+              <div class="categories-data">
+                <a href="products.html?cat=Football" class="categories-btn mt-auto">Football</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--=============== FEATURES ===============-->
+      <section class="features section container grid">
+        <article class="features-item">
+          <img src="rsc/features-img-1.svg" alt="" class="features-img" />
+          <div class="features-data">
+            <h3 class="features-title">Certified</h3>
+            <p>Available certificates of authenticity</p>
+          </div>
+        </article>
+        <article class="features-item">
+          <img src="rsc/features-img-2.svg" alt="" class="features-img" />
+          <div class="features-data">
+            <h3 class="features-title">Secure payment</h3>
+            <p>Certified marketplace since 2010</p>
+          </div>
+        </article>
+        <article class="features-item">
+          <img src="rsc/features-img-3.svg" alt="" class="features-img" />
+          <div class="features-data">
+            <h3 class="features-title">Quick shipping</h3>
+            <p>Free, fast and reliable worldwide.</p>
+          </div>
+        </article>
+        <article class="features-item">
+          <img src="rsc/features-img-4.svg" alt="" class="features-img" />
+          <div class="features-data">
+            <h3 class="features-title">Transparent</h3>
+            <p>Hassle-free return policy</p>
+          </div>
+        </article>
+      </section>
+
+      <!--=============== EXPLORE / Soccer SECTION ===============-->
+      <section class="explore-section">
+        <!-- LEFT: Hero image -->
+        <div class="explore-hero">
+          <img
+            src="rsc/vini.jpg"
+            alt="Two women wearing denim outfits"
+          />
+          <span class="explore-label">New Arrivals ✦ 2026</span>
+        </div>
+
+        <!-- RIGHT: Content -->
+        <div class="explore-content">
+          <div class="explore-meta">
+            <span class="explore-eyebrow">Explore Our Collection</span>
+            <h2 class="explore-title">premium<br>Football</h2>
+          </div>
+
+          <div class="explore-grid">
+            <!-- Card 1 -->
+            <div class="explore-card">
+              <div class="explore-img-wrap">
+                <img src="rsc/soccer_1.jpg" alt="UCL League 2025 2026 League Stage Football" />
+                <span class="explore-badge">Bestseller</span>
+              </div>
+              <div class="explore-info">
+                <div class="explore-row">
+                  <span class="explore-name">UCL League 2025 2026 League Stage Football</span>
+                  <button class="explore-wish" onclick="toggleWish(this)" aria-label="Wishlist">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                </div>
+                <span class="explore-price">$49.00</span>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="explore-card">
+              <div class="explore-img-wrap">
+                <img src="rsc/soccer_2.jpg" alt="FIFA World Cup 26™ Trionda League Ball" />
+              </div>
+              <div class="explore-info">
+                <div class="explore-row">
+                  <span class="explore-name">FIFA World Cup 26™ Trionda League Ball</span>
+                  <button class="explore-wish" onclick="toggleWish(this)" aria-label="Wishlist">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                </div>
+                <span class="explore-price">$40.00</span>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="explore-card">
+              <div class="explore-img-wrap">
+                <img src="rsc/soccer_3.jpg" alt="Orbita Play Premier League Football 25/26" />
+                <span class="explore-badge">New</span>
+              </div>
+              <div class="explore-info">
+                <div class="explore-row">
+                  <span class="explore-name">Orbita Play Premier League Football 25/26</span>
+                  <button class="explore-wish" onclick="toggleWish(this)" aria-label="Wishlist">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                </div>
+                <span class="explore-price">$29.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="explore-cta">
+            <a href="products.html?cat=Football" class="btn">Shop Footballs</a>
+            <a href="products.html?cat=Football" class="explore-lookbook">View Lookbook →</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <!--=============== END MAIN ===============-->
+
+    <!--=============== BRANDS ===============-->
+    <section class="brands">
+      <h2 class="brands-title">Top Brands</h2>
+      <div class="brands-container">
+        <div class="brand-card">NIKE</div>
+        <div class="brand-card">PUMA</div>
+        <div class="brand-card">ADIDAS</div>
+        <div class="brand-card">UNDER ARMOUR</div>
+        <div class="brand-card">SS</div>
+      </div>
+    </section>
+
+    <!--=============== FOOTER ===============-->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="products.html?cat=Running">Shoes</a></li>
+            <li><a href="products.html?cat=Cricket">Cricket</a></li>
+            <li><a href="products.html?cat=Football">Footballs</a></li>
+            <li><a href="products.html?sale=1">New Arrivals</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="profile.php">Order Status</a></li>
+            <li><a href="profile.php">Shipping</a></li>
+            <li><a href="policies.html">Returns</a></li>
+            <li><a href="policies.html">Payment Options</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="policies.html">About Us</a></li>
+            <li><a href="policies.html">News</a></li>
+            <li><a href="policies.html">Cookies policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Follow Us</h4>
+          <div class="social-icons">
+            <a href="#"><i class="ri-facebook-fill"></i></a>
+            <a href="#"><i class="ri-instagram-line"></i></a>
+            <a href="#"><i class="ri-twitter-x-line"></i></a>
+            <a href="#"><i class="ri-youtube-fill"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ATHLEX. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <!--=============== SWIPER JS ===============-->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <!--=============== Home JS ===============-->
+    <script src="./js/home.js"></script>
+    <script src="app.js"></script>
+    <script src="navbar.js"></script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        if (typeof injectNav !== 'undefined') injectNav('');
+      });
+
+      let _storeReady = false;
+      document.addEventListener('athlexReady', () => { _storeReady = true; });
+
+      function safeAddToCart(id) {
+        if (typeof addToCart === 'undefined') return;
+        if (_storeReady) { addToCart(id); }
+        else { document.addEventListener('athlexReady', () => addToCart(id), { once: true }); }
+      }
+
+      // Category dropdown logic
+      function toggleCatDrop(e) {
+        e.stopPropagation();
+        const drop = document.getElementById('srchCatDrop');
+        const btn  = document.getElementById('srchCatBtn');
+        const open = drop.classList.toggle('open');
+        btn.classList.toggle('open', open);
+      }
+      function setCat(val, label) {
+        document.getElementById('srchCatVal').value  = val;
+        document.getElementById('srchCatLabel').textContent = label;
+        document.getElementById('srchCatDrop').classList.remove('open');
+        document.getElementById('srchCatBtn').classList.remove('open');
+        // Mark active item
+        document.querySelectorAll('.srch-cat-drop li').forEach(li => {
+          li.classList.toggle('active', li.textContent.trim() === label);
+        });
+      }
+      // Close dropdown when clicking outside
+      document.addEventListener('click', () => {
+        document.getElementById('srchCatDrop')?.classList.remove('open');
+        document.getElementById('srchCatBtn')?.classList.remove('open');
+      });
+      function safeToggleWishlist(id, btn) {
+        if (typeof toggleWishlist === 'undefined') return;
+        if (_storeReady) { toggleWishlist(id, btn); }
+        else { document.addEventListener('athlexReady', () => toggleWishlist(id, btn), { once: true }); }
+      }
+    </script>
+
+  </body>
+</html>
